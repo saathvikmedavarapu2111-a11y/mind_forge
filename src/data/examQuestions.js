@@ -1,0 +1,211 @@
+export const EXAM_SUBJECTS = [
+  'Mixed',
+  'CS & Coding',
+  'Physics & Math',
+  'Chemistry & Bio',
+  'Economics & Logic',
+];
+
+export const EXAM_QUESTIONS = [
+  // CS & Coding
+  {
+    id: 'ex-py-1',
+    subject: 'CS & Coding',
+    question: 'What does `len(set([1, 2, 2, 3, 3, 3]))` return in Python?',
+    acceptedKeywords: ['3', 'three'],
+    answer: '3',
+    explanation: 'A Python `set` deduplicates elements, leaving `{1, 2, 3}` of length 3.',
+    errorType: 'concept gap',
+  },
+  {
+    id: 'ex-sql-1',
+    subject: 'CS & Coding',
+    question: 'In SQL, what does `NULL = NULL` evaluate to: TRUE, FALSE, or UNKNOWN?',
+    acceptedKeywords: ['unknown', 'null'],
+    answer: 'UNKNOWN',
+    explanation: 'SQL uses three-valued logic; comparing `NULL` with `=` yields `UNKNOWN`. Use `IS NULL`.',
+    errorType: 'concept gap',
+  },
+  {
+    id: 'ex-js-1',
+    subject: 'CS & Coding',
+    question: 'Which keyword (`var` or `let`) creates a fresh binding per iteration in a `for` loop?',
+    acceptedKeywords: ['let'],
+    answer: 'let',
+    explanation: '`let` is block-scoped, creating a separate lexical binding per loop iteration.',
+    errorType: 'concept gap',
+  },
+  {
+    id: 'ex-sys-1',
+    subject: 'CS & Coding',
+    question: 'What technique spreads out simultaneous cache expirations when many keys share the same TTL?',
+    acceptedKeywords: ['jitter', 'random', 'stagger'],
+    answer: 'TTL jitter (randomizing expiration times)',
+    explanation: 'Adding random jitter prevents all keys from expiring at the exact same second.',
+    errorType: 'concept gap',
+  },
+  {
+    id: 'ex-py-2',
+    subject: 'CS & Coding',
+    question: 'Why should mutable default arguments like `bucket=[]` be replaced with `bucket=None`?',
+    acceptedKeywords: ['once', 'shared', 'def', 'same', 'mutat'],
+    answer: 'Default `[]` is evaluated once at `def` time and shared across calls.',
+    explanation: 'Using `None` and creating `[]` inside the function gives each call a fresh list.',
+    errorType: 'concept gap',
+  },
+
+  // Physics & Math
+  {
+    id: 'ex-phy-1',
+    subject: 'Physics & Math',
+    question: 'A ball is thrown straight up at `20 m/s` (`g = 10 m/s²`). How many seconds does it take to reach max height?',
+    acceptedKeywords: ['2', '2s', '2 s'],
+    answer: '2 s',
+    explanation: 'At peak `v = 0`, so `0 = 20 - 10t` → `t = 2 s`.',
+    errorType: 'formula choice',
+  },
+  {
+    id: 'ex-phy-2',
+    subject: 'Physics & Math',
+    question: 'A stone is thrown straight up at `30 m/s` (`g = 10 m/s²`). Find its maximum height in meters.',
+    acceptedKeywords: ['45', '45m', '45 m'],
+    answer: '45 m',
+    explanation: '`h = u² / (2g) = 900 / 20 = 45 m`.',
+    errorType: 'sign error',
+  },
+  {
+    id: 'ex-calc-1',
+    subject: 'Physics & Math',
+    question: 'What is the derivative `d/dx [sin(3x²)]`?',
+    acceptedKeywords: ['6x cos(3x', '6x*cos(3x', '6xcos(3x', '6x'],
+    answer: '6x · cos(3x²)',
+    explanation: 'By the chain rule, outer `cos(3x²)` times inner derivative `6x`.',
+    errorType: 'formula choice',
+  },
+  {
+    id: 'ex-prob-1',
+    subject: 'Physics & Math',
+    question: 'If 1% of a population has a condition and a test has a 1% false-positive rate, is `P(sick | +)` closer to 50% or 99%?',
+    acceptedKeywords: ['50', 'half'],
+    answer: '50%',
+    explanation: 'Out of 1,000 people, ~10 true positives and ~10 false positives occur → ~50%.',
+    errorType: 'calculation slip',
+  },
+  {
+    id: 'ex-phy-3',
+    subject: 'Physics & Math',
+    question: 'A car starts from rest and accelerates at `4 m/s²` for `5 s`. What is its final speed in `m/s`?',
+    acceptedKeywords: ['20', '20 m/s'],
+    answer: '20 m/s',
+    explanation: '`v = u + at = 0 + 4 × 5 = 20 m/s`.',
+    errorType: 'units',
+  },
+
+  // Chemistry & Bio
+  {
+    id: 'ex-chem-1',
+    subject: 'Chemistry & Bio',
+    question: 'In `2H₂ + O₂ → 2H₂O`, if you react `4 mol H₂` with `3 mol O₂`, how many moles of `H₂O` form?',
+    acceptedKeywords: ['4', '4 mol'],
+    answer: '4 mol H₂O',
+    explanation: '`4 mol H₂` needs only `2 mol O₂`, so `H₂` is limiting and forms `4 mol H₂O`.',
+    errorType: 'calculation slip',
+  },
+  {
+    id: 'ex-chem-2',
+    subject: 'Chemistry & Bio',
+    question: 'In `2H₂ + O₂ → 2H₂O`, if you react `6 mol H₂` with `2 mol O₂`, which reactant is limiting?',
+    acceptedKeywords: ['o2', 'oxygen'],
+    answer: 'O₂',
+    explanation: '`6 mol H₂` requires `3 mol O₂`, but only `2 mol O₂` is present.',
+    errorType: 'concept gap',
+  },
+  {
+    id: 'ex-chem-3',
+    subject: 'Chemistry & Bio',
+    question: 'What is the pH of a neutral aqueous solution at 25°C?',
+    acceptedKeywords: ['7', 'seven'],
+    answer: '7',
+    explanation: 'At 25°C, `[H⁺] = [OH⁻] = 10⁻⁷ M`, so `pH = 7`.',
+    errorType: 'concept gap',
+  },
+  {
+    id: 'ex-bio-1',
+    subject: 'Chemistry & Bio',
+    question: 'Which organelle is the primary site of ATP synthesis via oxidative phosphorylation in eukaryotes?',
+    acceptedKeywords: ['mitochondria', 'mitochondrion'],
+    answer: 'Mitochondria',
+    explanation: 'The inner mitochondrial membrane houses the electron transport chain and ATP synthase.',
+    errorType: 'concept gap',
+  },
+  {
+    id: 'ex-chem-4',
+    subject: 'Chemistry & Bio',
+    question: 'When a gas is compressed at constant temperature (Boyle’s law), does pressure increase or decrease?',
+    acceptedKeywords: ['increase', 'rises', 'up', 'higher'],
+    answer: 'Increases',
+    explanation: '`P₁V₁ = P₂V₂` at constant `T`: halving volume doubles pressure.',
+    errorType: 'formula choice',
+  },
+
+  // Economics & Logic
+  {
+    id: 'ex-ec-1',
+    subject: 'Economics & Logic',
+    question: 'If price rises by `10%` and quantity demanded falls by `5%`, what is `|PED|`?',
+    acceptedKeywords: ['0.5', '.5'],
+    answer: '0.5',
+    explanation: '`PED = -5% / 10% = -0.5`, so `|PED| = 0.5` (inelastic).',
+    errorType: 'formula choice',
+  },
+  {
+    id: 'ex-ec-2',
+    subject: 'Economics & Logic',
+    question: 'If `|PED| = 1.5`, is demand elastic or inelastic?',
+    acceptedKeywords: ['elastic'],
+    answer: 'Elastic',
+    explanation: 'Demand is elastic whenever `|PED| > 1`.',
+    errorType: 'concept gap',
+  },
+  {
+    id: 'ex-ec-3',
+    subject: 'Economics & Logic',
+    question: 'Price rises from ₹100 to ₹120. What is `%ΔP`?',
+    acceptedKeywords: ['20', '20%'],
+    answer: '+20%',
+    explanation: '`%ΔP = (120 - 100) / 100 = +20%`.',
+    errorType: 'calculation slip',
+  },
+  {
+    id: 'ex-ec-4',
+    subject: 'Economics & Logic',
+    question: 'When `|PED| < 1` (inelastic demand) and a firm raises price slightly, does total revenue increase or decrease?',
+    acceptedKeywords: ['increase', 'rises', 'up', 'higher'],
+    answer: 'Increases',
+    explanation: 'Quantity drops proportionally less than price rises, so `P × Q` increases.',
+    errorType: 'concept gap',
+  },
+  {
+    id: 'ex-ec-5',
+    subject: 'Economics & Logic',
+    question: 'In opportunity cost, if choosing Project A means giving up ₹50,000 from Project B, what is the opportunity cost of A?',
+    acceptedKeywords: ['50,000', '50000', '50k'],
+    answer: '₹50,000',
+    explanation: 'Opportunity cost is the value of the next-best foregone alternative.',
+    errorType: 'concept gap',
+  },
+];
+
+export function getExamQuestionsForSubject(subject) {
+  if (!subject || subject === 'Mixed') {
+    // Pick 5 across categories
+    return [
+      EXAM_QUESTIONS[0],
+      EXAM_QUESTIONS[5],
+      EXAM_QUESTIONS[10],
+      EXAM_QUESTIONS[15],
+      EXAM_QUESTIONS[6],
+    ];
+  }
+  return EXAM_QUESTIONS.filter((q) => q.subject === subject).slice(0, 5);
+}
