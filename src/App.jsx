@@ -6,7 +6,6 @@ import {
   Award,
   Settings,
   Paperclip,
-  Mic,
   Send,
   ArrowUpRight,
   Menu,
@@ -92,7 +91,6 @@ export default function App() {
   const [composerText, setComposerText] = useState('');
   const [confidenceError, setConfidenceError] = useState('');
   const [scoreDeltaToast, setScoreDeltaToast] = useState(null);
-  const [comingSoonToast, setComingSoonToast] = useState('');
   const [lockShake, setLockShake] = useState(false);
   const [isSending, setIsSending] = useState(false);
   const [apiStatus, setApiStatus] = useState('offline-ready'); // 'offline-ready' | 'live' | 'fallback'
@@ -214,11 +212,6 @@ export default function App() {
   const triggerShake = () => {
     setLockShake(true);
     setTimeout(() => setLockShake(false), 450);
-  };
-
-  const showComingSoon = (feature) => {
-    setComingSoonToast(`${feature} is planned for P1 — type your reasoning below for now.`);
-    setTimeout(() => setComingSoonToast(''), 3000);
   };
 
   const resetComposerTelemetry = () => {
@@ -2096,12 +2089,6 @@ export default function App() {
         {(nav === 'home' || showActiveSession) && !hideBottomComposerForFlaw && (
           <div className="shrink-0 z-20 bg-[#FAF7F2] border-t border-[#E7E2D8]/60 pt-2 pb-3 px-4 sm:px-6">
             <div className="mx-auto max-w-[760px]">
-              {comingSoonToast && (
-                <div className="mb-2 rounded-xl bg-[#18181B] text-white px-3.5 py-2 text-xs">
-                  {comingSoonToast}
-                </div>
-              )}
-
               {activeSession && pdfProgress && (
                 <div className="mb-2 rounded-xl border border-[#0F766E]/30 bg-white px-3.5 py-2 text-xs font-medium text-[#0F766E]">
                   Extracting PDF text: page {pdfProgress.page} of {pdfProgress.total}...
@@ -2204,15 +2191,7 @@ export default function App() {
                       <Paperclip className="h-3.5 w-3.5" />
                       <span>{pdfDoc ? 'Replace PDF' : 'Attach'}</span>
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => showComingSoon('Voice')}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[#E7E2D8] bg-[#FAF7F2] px-3 py-1.5 text-xs font-medium text-[#57534E] hover:text-[#1A1A18] min-h-[36px]"
-                    >
-                      <Mic className="h-3.5 w-3.5" />
-                      <span>Voice</span>
-                    </button>
-                    <span className="hidden sm:inline text-[11px] text-[#57534E] pl-1">
+                    <span className="text-[11px] text-[#57534E] pl-1">
                       PDF only · max 10 MB
                     </span>
                   </div>
